@@ -34,7 +34,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "oklch(0.972 0.008 250)",
+  // iOSのmeta theme-colorはoklchを解釈しないことがあるため、--color-paperと同じ色をhexで指定する。
+  themeColor: "#f2f6fb",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

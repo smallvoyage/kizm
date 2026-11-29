@@ -1563,6 +1563,16 @@ body {
   border-block-end: 0;
 }
 
+/*
+ * iOS 26以降のホーム画面アプリは、ステータスバーの下にシステムのぼかしをかける。
+ * ページから止める方法はないため、PWAで起動したときだけヘッダーの中身をその下まで下げる。
+ */
+@media (display-mode: standalone) {
+  .dashboard-header {
+    padding-block-start: calc(env(safe-area-inset-top) + 1.5rem);
+  }
+}
+
 .dashboard-wordmark {
   display: inline-flex;
   min-width: 0;
