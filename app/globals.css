@@ -1553,14 +1553,34 @@ body {
   padding-inline-end: max(var(--space-md), env(safe-area-inset-right));
 }
 
+/*
+ * iOS 26以降のホーム画面アプリは、画面上端の中央にfixed/stickyで
+ * 全幅・不透明な要素があるときだけ、ステータスバー下のぼかしをその背景色の
+ * 塗りに置き換える。ヘッダーをその条件に合わせて上端に固定する。
+ * backdrop-filterや半透明の背景にすると、ぼかしが戻るため使わない。
+ */
 .dashboard-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
   display: flex;
   min-height: calc(4rem + env(safe-area-inset-top));
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
+  margin-inline-start: calc(
+    -1 *
+    max(var(--space-md), env(safe-area-inset-left))
+  );
+  margin-inline-end: calc(
+    -1 *
+    max(var(--space-md), env(safe-area-inset-right))
+  );
   padding-block-start: env(safe-area-inset-top);
+  padding-inline-start: max(var(--space-md), env(safe-area-inset-left));
+  padding-inline-end: max(var(--space-md), env(safe-area-inset-right));
   border-block-end: 0;
+  background-color: var(--color-paper);
 }
 
 .dashboard-wordmark {
