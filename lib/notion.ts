@@ -80,8 +80,11 @@ function getHistoryStartDate() {
     .slice(0, 10)
 }
 
+// サーバーレス環境ではインスタンスごとのメモリキャッシュがほぼ再利用されないため、
+// インスタンス間で共有されるremote cacheに載せて初期表示でNotionを待たないようにする。
+// cache handler未設定の環境では従来どおりメモリキャッシュとして動作する。
 async function fetchFitnessLogs(daysDataSourceId: string): Promise<DaysResult> {
-  "use cache"
+  "use cache: remote"
   cacheLife({ revalidate: 300 })
   cacheTag(FITNESS_LOGS_CACHE_TAG)
 
@@ -137,10 +140,13 @@ async function fetchFitnessLogs(daysDataSourceId: string): Promise<DaysResult> {
   }
 }
 
-async function getWorkoutSets(): Promise<WorkoutSet[]> {
-  const workoutsDataSourceId = getRequiredEnvironmentVariable(
-    "NOTION_WORKOUTS_DATA_SOURCE_ID"
-  )
+async function fetchWorkoutSets(
+  workoutsDataSourceId: string
+): Promise<WorkoutSet[]> {
+  "use cache: remote"
+  cacheLife({ revalidate: 300 })
+  cacheTag(FITNESS_LOGS_CACHE_TAG)
+
   const notion = createNotionClient()
 
   try {
@@ -200,5 +206,8 @@ export const notionFitnessDataSource: FitnessDataSource = {
     fetchFitnessLogs(
       getRequiredEnvironmentVariable("NOTION_DAYS_DATA_SOURCE_ID")
     ),
-  getWorkouts: getWorkoutSets,
+  getWorkouts: () =>
+    fetchWorkoutSets(
+      getRequiredEnvironmentVariable("NOTION_WORKOUTS_DATA_SOURCE_ID")
+    ),
 }

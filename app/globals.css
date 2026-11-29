@@ -1670,6 +1670,62 @@ body {
   padding-block: var(--space-md) var(--space-2xl);
 }
 
+.dashboard-skeleton-section {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-md);
+}
+
+.dashboard-skeleton-heading {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.dashboard-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.dashboard-skeleton-block {
+  display: block;
+  border-radius: var(--radius-control);
+  background: var(--color-paper-3);
+  animation: dashboard-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.dashboard-skeleton-title {
+  width: 7rem;
+  height: 1.75rem;
+}
+
+.dashboard-skeleton-caption {
+  width: min(14rem, 70%);
+  height: 0.875rem;
+}
+
+.dashboard-skeleton-card {
+  height: 6.5rem;
+  border-radius: var(--radius-card);
+}
+
+.dashboard-skeleton-panel {
+  height: 12rem;
+  border-radius: var(--radius-card);
+}
+
+@keyframes dashboard-skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-skeleton-block {
+    animation: none;
+  }
+}
+
 .weekly-review {
   display: grid;
   min-width: 0;
