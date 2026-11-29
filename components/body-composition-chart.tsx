@@ -1,6 +1,5 @@
 "use client"
 
-import { Minus, TrendingDown, TrendingUp } from "lucide-react"
 import { type CSSProperties, useMemo, useState } from "react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 
@@ -24,7 +23,6 @@ const metricOptions: Array<{
   value: BodyCompositionMetric
   label: string
   unit: "kg" | "%"
-  differenceUnit: "kg" | "%"
   color: string
   soft: string
 }> = [
@@ -32,7 +30,6 @@ const metricOptions: Array<{
     value: "weight",
     label: "体重",
     unit: "kg",
-    differenceUnit: "kg",
     color: "var(--color-weight)",
     soft: "var(--color-weight-soft)",
   },
@@ -40,7 +37,6 @@ const metricOptions: Array<{
     value: "bodyFat",
     label: "体脂肪率",
     unit: "%",
-    differenceUnit: "%",
     color: "var(--color-body-fat)",
     soft: "var(--color-body-fat-soft)",
   },
@@ -48,7 +44,6 @@ const metricOptions: Array<{
     value: "muscleMass",
     label: "筋肉量",
     unit: "kg",
-    differenceUnit: "kg",
     color: "var(--color-muscle-mass)",
     soft: "var(--color-muscle-mass-soft)",
   },
@@ -66,14 +61,6 @@ function formatDate(date: string) {
     day: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`))
-}
-
-function formatDifference(value: number): string {
-  if (value === 0) return "±0.0"
-  return `${value > 0 ? "+" : ""}${formatNumber(value, {
-    fractionDigits: 1,
-    fixed: true,
-  })}`
 }
 
 function latestBodyCompositionLog(logs: FitnessLog[]) {
@@ -114,33 +101,7 @@ export function BodyCompositionChart({ logs }: BodyCompositionChartProps) {
     metricOptions.find((option) => option.value === selectedMetric) ??
     metricOptions[0]
 
-  const summaries = Object.fromEntries(
-    metricOptions.map((metric) => {
-      const selectedIndex = selectedLog
-        ? logs.findIndex((log) => log.date === selectedLog.date)
-        : -1
-      const previousValue = logs
-        .slice(0, selectedIndex)
-        .findLast((log) => log[metric.value] !== null)?.[metric.value]
-      const value = selectedLog?.[metric.value] ?? null
-
-      return [
-        metric.value,
-        {
-          value,
-          difference:
-            value !== null && previousValue != null
-              ? value - previousValue
-              : null,
-        },
-      ]
-    })
-  ) as Record<
-    BodyCompositionMetric,
-    { value: number | null; difference: number | null }
-  >
-
-  const selectedValue = summaries[selectedMetric].value
+  const selectedValue = selectedLog?.[selectedMetric] ?? null
   const selectedMetricStyle = {
     "--selected-metric-color": selectedOption.color,
     "--selected-metric-soft": selectedOption.soft,
@@ -151,14 +112,8 @@ export function BodyCompositionChart({ logs }: BodyCompositionChartProps) {
       <fieldset className="composition-selector">
         <legend className="sr-only">表示する身体組成の指標</legend>
         {metricOptions.map((metric) => {
-          const summary = summaries[metric.value]
+          const value = selectedLog?.[metric.value] ?? null
           const isSelected = selectedMetric === metric.value
-          const DifferenceIcon =
-            summary.difference === null || summary.difference === 0
-              ? Minus
-              : summary.difference > 0
-                ? TrendingUp
-                : TrendingDown
 
           return (
             <button
@@ -179,28 +134,14 @@ export function BodyCompositionChart({ logs }: BodyCompositionChartProps) {
               </span>
               <span className="composition-option-value">
                 <strong>
-                  {summary.value === null
+                  {value === null
                     ? "—"
-                    : formatNumber(summary.value, {
+                    : formatNumber(value, {
                         fractionDigits: 1,
                         fixed: true,
                       })}
                 </strong>
-                {summary.value !== null && <span>{metric.unit}</span>}
-              </span>
-              <span
-                className={cn(
-                  "composition-difference",
-                  summary.difference === null && "is-muted"
-                )}
-              >
-                <DifferenceIcon
-                  className="size-3 shrink-0"
-                  aria-hidden="true"
-                />
-                {summary.difference === null
-                  ? "比較なし"
-                  : `${formatDifference(summary.difference)} ${metric.differenceUnit}`}
+                {value !== null && <span>{metric.unit}</span>}
               </span>
             </button>
           )
