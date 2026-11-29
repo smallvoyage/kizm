@@ -21,7 +21,7 @@ test("fixture dashboard shows its primary sections", async ({ page }) => {
     }
   })
 
-  await test.step("nutrition summary and heatmap", async () => {
+  await test.step("nutrition summary", async () => {
     const nutrition = page.getByRole("region", {
       name: "食事状況",
       exact: true,
@@ -29,23 +29,9 @@ test("fixture dashboard shows its primary sections", async ({ page }) => {
     const summary = nutrition.getByRole("region", {
       name: "最新の食事状況",
     })
-    const heatmap = nutrition.getByRole("region", {
-      name: "12週間の達成状況",
-    })
 
     await expect(nutrition).toBeVisible()
     await expect(summary.getByRole("progressbar")).toHaveCount(4)
-    await expect(heatmap).toBeVisible()
-    await expect(heatmap.getByRole("button")).toHaveCount(84)
-    await expect(heatmap.getByRole("button").first()).toHaveAttribute(
-      "aria-label",
-      /^2026年6月1日/
-    )
-    await expect(heatmap.getByRole("button").last()).toHaveAttribute(
-      "aria-label",
-      /^2026年8月23日/
-    )
-    await expect(heatmap.getByRole("button").last()).toBeEnabled()
   })
 
   await test.step("body composition chart", async () => {

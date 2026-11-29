@@ -6,7 +6,6 @@ import { BodyCompositionChart } from "@/components/body-composition-chart"
 import { BodyCompositionGoalProgress } from "@/components/body-composition-goal-progress"
 import { DailySummaryExport } from "@/components/daily-summary-export"
 import { DashboardSkeleton } from "@/components/dashboard-skeleton"
-import { NutritionHeatmap } from "@/components/nutrition-heatmap"
 import { NutritionSummary } from "@/components/nutrition-summary"
 import { RefreshButton } from "@/components/refresh-button"
 import { TrainingProgress } from "@/components/training-progress"
@@ -203,11 +202,6 @@ async function DashboardBody() {
               <NutritionSummary
                 log={latestNutritionLog}
                 goals={NUTRITION_GOALS}
-              />
-              <NutritionHeatmap
-                logs={logs}
-                goals={NUTRITION_GOALS}
-                referenceDate={referenceDate}
               />
             </section>
           )}
