@@ -10,7 +10,7 @@ const AUTO_REFRESH_INTERVAL_MS = 5_000
 
 export function RefreshButton() {
   const router = useRouter()
-  const lastRefreshAt = useRef(Date.now())
+  const lastRefreshAt = useRef(0)
   const [isPending, startTransition] = useTransition()
 
   const refresh = useCallback(
@@ -35,6 +35,11 @@ export function RefreshButton() {
     lastRefreshAt.current = 0
     refresh(true)
   }
+
+  useEffect(() => {
+    // 初期表示直後のfocusで再取得しないよう、マウント時刻を起点にする。
+    lastRefreshAt.current = Date.now()
+  }, [])
 
   useEffect(() => {
     const refreshWhenVisible = () => {
