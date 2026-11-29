@@ -157,7 +157,6 @@ describe("getWeeklyReview", () => {
         },
       },
       bodyComposition: {
-        weight: { start: null, end: null, difference: null },
         weightAverage: {
           value: null,
           previousDifference: null,
@@ -170,7 +169,7 @@ describe("getWeeklyReview", () => {
     })
   })
 
-  test("身体組成はnullを飛ばした開始値、終了値、差を返す", () => {
+  test("体脂肪率と筋肉量はnullを飛ばした開始値、終了値、差を返し、体重は週内差を返さない", () => {
     const logs = [
       createLog("2026-08-10", {
         weight: 70,
@@ -183,11 +182,7 @@ describe("getWeeklyReview", () => {
 
     const bodyComposition = getWeeklyReview(logs, "2026-08-10")?.bodyComposition
 
-    expect(bodyComposition?.weight).toEqual({
-      start: 70,
-      end: 69,
-      difference: -1,
-    })
+    expect(bodyComposition).not.toHaveProperty("weight")
     expect(bodyComposition?.bodyFat.start).toBe(20)
     expect(bodyComposition?.bodyFat.end).toBe(19.8)
     expect(bodyComposition?.bodyFat.difference).toBeCloseTo(-0.2)

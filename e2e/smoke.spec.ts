@@ -14,6 +14,11 @@ test("fixture dashboard shows its primary sections", async ({ page }) => {
       weeklyReview.getByRole("heading", { name: "食事", level: 3 })
     ).toBeVisible()
     await expect(weeklyReview.getByText("7日平均体重")).toBeVisible()
+    for (const label of ["週初", "週末", "週内"]) {
+      await expect(weeklyReview.getByText(label, { exact: true })).toHaveCount(
+        0
+      )
+    }
   })
 
   await test.step("nutrition summary and heatmap", async () => {

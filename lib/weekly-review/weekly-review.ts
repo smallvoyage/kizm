@@ -26,7 +26,6 @@ export type WeeklyReview = {
     averages: Record<NutritionMetric, WeeklyAverage>
   }
   bodyComposition: {
-    weight: WeeklyMetricChange
     weightAverage: WeeklyAverage
     bodyFat: WeeklyMetricChange
     muscleMass: WeeklyMetricChange
@@ -147,7 +146,6 @@ export function getWeeklyReview(
       averages,
     },
     bodyComposition: {
-      weight: getMetricChange(weeklyLogs, "weight"),
       weightAverage: getAverage(weeklyLogs, previousLogs, "weight"),
       bodyFat: getMetricChange(weeklyLogs, "bodyFat"),
       muscleMass: getMetricChange(weeklyLogs, "muscleMass"),

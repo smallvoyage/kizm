@@ -170,7 +170,6 @@ export function WeeklyReview({ logs }: { logs: FitnessLog[] }) {
   const nextWeek = shiftDate(selectedWeek, 7)
   const canGoPrevious = previousWeek !== null && previousWeek >= firstWeek
   const canGoNext = nextWeek !== null && nextWeek <= latestWeek
-  const weight = review.bodyComposition.weight
   const weightAverage = review.bodyComposition.weightAverage
 
   return (
@@ -254,31 +253,6 @@ export function WeeklyReview({ logs }: { logs: FitnessLog[] }) {
               </div>
               <Comparison value={weightAverage.previousDifference} unit="kg" />
             </div>
-
-            <dl className="weekly-weight-range">
-              <div>
-                <dt>週初</dt>
-                <dd>
-                  {formatValue(weight.start)}
-                  {weight.start !== null && <span> kg</span>}
-                </dd>
-              </div>
-              <div>
-                <dt>週末</dt>
-                <dd>
-                  {formatValue(weight.end)}
-                  {weight.end !== null && <span> kg</span>}
-                </dd>
-              </div>
-              <div>
-                <dt>週内</dt>
-                <dd>
-                  {weight.difference === null
-                    ? "—"
-                    : `${formatDifference(weight.difference)} kg`}
-                </dd>
-              </div>
-            </dl>
           </div>
 
           <dl className="weekly-changes">
