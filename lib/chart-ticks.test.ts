@@ -13,6 +13,10 @@ describe("getNiceTicks", () => {
     expect(getNiceTicks([39.5, 59.5, 66.5])).toEqual([30, 40, 50, 60, 70, 80])
   })
 
+  test("小数を含む狭い範囲でも整数の等間隔目盛りにする", () => {
+    expect(getNiceTicks([20.9, 22.4, 23.8])).toEqual([20, 21, 22, 23, 24, 25])
+  })
+
   test("値が1つでも上下に余白を持たせる", () => {
     expect(getNiceTicks([60])).toEqual([59, 60, 61])
   })

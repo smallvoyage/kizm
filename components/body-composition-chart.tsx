@@ -9,6 +9,7 @@ import {
   ChartContainer,
   ChartTooltip,
 } from "@/components/ui/chart"
+import { getNiceTicks } from "@/lib/chart-ticks"
 import type { BodyCompositionMetric, FitnessLog } from "@/lib/fitness"
 import { formatNumber } from "@/lib/format-number"
 import { cn } from "@/lib/utils"
@@ -18,8 +19,6 @@ const chartConfig = {
   bodyFat: { label: "体脂肪率", color: "var(--chart-2)" },
   muscleMass: { label: "筋肉量", color: "var(--chart-3)" },
 } satisfies ChartConfig
-
-const Y_AXIS_PADDING = 1
 
 const metricOptions: Array<{
   value: BodyCompositionMetric
@@ -97,6 +96,16 @@ export function BodyCompositionChart({ logs }: BodyCompositionChartProps) {
 
   const latestAxisDate = useMemo(
     () => logs.findLast((log) => log[selectedMetric] !== null)?.date ?? null,
+    [logs, selectedMetric]
+  )
+  const yAxisTicks = useMemo(
+    () =>
+      getNiceTicks(
+        logs.flatMap((log) => {
+          const value = log[selectedMetric]
+          return value === null ? [] : [value]
+        })
+      ),
     [logs, selectedMetric]
   )
   const selectedLog =
@@ -254,12 +263,10 @@ export function BodyCompositionChart({ logs }: BodyCompositionChartProps) {
                 tickLine={false}
                 tickMargin={8}
                 width={42}
-                domain={[
-                  (dataMin: number) => dataMin - Y_AXIS_PADDING,
-                  (dataMax: number) => dataMax + Y_AXIS_PADDING,
-                ]}
+                domain={[yAxisTicks[0] ?? 0, yAxisTicks.at(-1) ?? "auto"]}
+                ticks={yAxisTicks}
                 tickFormatter={(value: number) =>
-                  formatNumber(value, { fractionDigits: 1, fixed: true })
+                  formatNumber(value, { fractionDigits: 1 })
                 }
               />
               <ChartTooltip
