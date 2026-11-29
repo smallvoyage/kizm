@@ -2060,47 +2060,6 @@ body {
   justify-self: end;
 }
 
-.weekly-weight-range {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: var(--rule-hairline) solid var(--color-rule);
-}
-
-.weekly-weight-range > div {
-  display: grid;
-  min-width: 0;
-  gap: var(--space-2xs);
-  padding-block: var(--space-sm);
-  text-align: center;
-}
-
-.weekly-weight-range > div + div {
-  border-inline-start: var(--rule-hairline) solid var(--color-rule);
-}
-
-.weekly-weight-range dt {
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-  font-weight: 700;
-}
-
-.weekly-weight-range dd {
-  color: var(--color-ink);
-  font-family: var(--font-outlier);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-
-.weekly-weight-range dd span {
-  color: var(--color-muted);
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-}
-
 .weekly-changes {
   display: grid;
   min-width: 0;
